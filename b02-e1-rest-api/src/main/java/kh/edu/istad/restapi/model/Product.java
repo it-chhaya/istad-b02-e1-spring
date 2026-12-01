@@ -17,15 +17,21 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
+
     @Column(nullable = false, unique = true, length = 20)
     private String skuCode;
+
     @Column(nullable = false, length = 50)
     private String name;
+
     private String description;
+
     @Column(nullable = false)
     private BigDecimal price;
+
     @Column(nullable = false)
     private Integer quantity;
+
     @Column(nullable = false)
     private Boolean isAvailable;
 

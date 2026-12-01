@@ -23,22 +23,24 @@ public class UserServiceImpl implements UserService {
 
     }
 
-
     @Override
     public UserDto getById(UUID id) {
-        return null;
+        return userRepository.findById(id)
+                .map(user -> new UserDto(user.getId(), user.getFullName()))
+                .orElse(null);
     }
-
 
     @Override
     public UserDto addNew(UserAddDto userAddDto) {
         return null;
     }
 
-
     @Override
-    public List<UserDto> getAll(String keyword) {
-        return null;
+    public List<UserDto> getAll() {
+        return userRepository.findAll()
+                .stream()
+                .map(user -> new UserDto(user.getId(), user.getFullName()))
+                .toList();
     }
 
 }
